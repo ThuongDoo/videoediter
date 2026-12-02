@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reels Batch Editor – Edit video hàng loạt</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎬 Reels Batch Editor</h1>
+      <p>Edit video hàng loạt để đăng Facebook Reels. Video được xử lý ngay trên máy bạn, không tải lên server.</p>
+    </header>
+
+    <main>
+      <div class="col">
+        <!-- 1. Video -->
+        <section class="card">
+          <h2><span class="num">1</span> Chọn video</h2>
+          <label class="drop" id="dropZone">
+            <input type="file" id="videoInput" accept="video/*" multiple hidden />
+            <strong>Bấm để chọn</strong> hoặc kéo thả nhiều video vào đây
+          </label>
+          <div class="list-head">
+            <span id="videoCount">0 video</span>
+            <button class="link" id="clearDone">Xoá video đã xong</button>
+            <button class="link danger" id="clearAll">Xoá tất cả</button>
+          </div>
+          <ul id="videoList" class="video-list"></ul>
+        </section>
+
+        <!-- Log -->
+        <details class="card log-card">
+          <summary>Nhật ký FFmpeg</summary>
+          <pre id="log"></pre>
+        </details>
+      </div>
+
+      <div class="col">
+        <!-- 2. Nhạc -->
+        <section class="card">
+          <h2><span class="num">2</span> Nhạc nền</h2>
+          <label class="btn">
+            <input type="file" id="musicDirInput" webkitdirectory multiple hidden />
+            📁 Chọn thư mục nhạc
+          </label>
+          <p class="hint" id="musicInfo">Chưa chọn nhạc. Mỗi video sẽ được thay bằng một bài ngẫu nhiên.</p>
+        </section>
+
+        <!-- 3. Nơi lưu -->
+        <section class="card">
+          <h2><span class="num">3</span> Nơi lưu video</h2>
+          <div class="row-btns">
+            <button class="btn ghost" id="pickOutDir">📂 Chọn thư mục lưu</button>
+            <span class="hint" id="outDirInfo">Chưa chọn: video sẽ được tải về thư mục Downloads.</span>
+          </div>
+        </section>
+
+        <section class="card actions">
+          <div id="status" class="status">Sẵn sàng.</div>
+          <div class="overall"><div id="overallBar"></div></div>
+          <div class="row-btns">
+            <button class="btn primary big" id="startBtn">▶ Bắt đầu edit hàng loạt</button>
+            <button class="btn danger big" id="stopBtn" disabled>■ Dừng</button>
+          </div>
+          <p class="hint">Giữ tab này mở trong lúc xử lý. Nên dùng Chrome hoặc Edge trên máy tính.</p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
